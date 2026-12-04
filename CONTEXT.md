@@ -48,7 +48,7 @@ Interpretation guidance explicitly treats listed seasons as alternatives and one
 - Dependency fixes landed in `aac74e3`, followed by release artifact `99a46c8`. Root and nested Python locks and the web lock passed complete dependency audits. These are dated results, not a guarantee about future advisories.
 - The implementation is a bounded model-and-tool workflow. One interpretation can choose multiple supported operations; the model does not consume tool results to plan another autonomous iteration. Evidence proves the returned operation and sources, not universal language understanding.
 
-The architecture and assistant guides describe the current implementation. Earlier experiments are evidence for decisions, not unimplemented work. Broader news, injuries, unrestricted live statistics and autonomous research remain outside the supported scope. See [the implementation ledger](docs/public-release-implementation-ledger.md).
+The architecture and assistant guides describe the current implementation. Earlier experiments are evidence for decisions, not unimplemented work. Broader news, injuries, unrestricted live statistics and autonomous research remain outside the supported scope. See [the archived implementation ledger](docs/archive/public-release-implementation-ledger.md).
 
 ## Current modules
 
