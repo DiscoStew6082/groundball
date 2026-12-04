@@ -8,7 +8,7 @@ npm --prefix web ci
 uv run python -m baseball_rag.db.download
 ```
 
-The CSVs and generated DuckDB files are local state. `data/manifest.json`, catalog assets, generated Coverage Report, packaged web assets, and Release Bundle are tracked contracts.
+The CSVs and generated DuckDB files are local state. `data/manifest.json`, catalog assets, the generated Coverage Report, packaged web assets, and the Release Bundle are tracked contracts.
 
 ## Run
 
@@ -49,7 +49,7 @@ npm --prefix web run build
 npm --prefix web run package:check
 ```
 
-Ordinary CI runs dependency, lint, type, web, test, package-parity, and neutrality gates. Release Proof owns exhaustive coverage regeneration. Release Artifact Proof owns exact source-to-bundle topology, deterministic packaged behavior, source and distribution builds, and artifact neutrality.
+Release Proof owns exhaustive coverage regeneration; Release Artifact Proof owns exact source-to-bundle topology, deterministic packaged behavior, builds, and artifact neutrality.
 
 ## Dependency security
 
@@ -64,7 +64,7 @@ uvx pip-audit --cache-dir "$(mktemp -d)" --progress-spinner off --no-deps --disa
 npm --prefix web audit --audit-level=low
 ```
 
-Use a new audit cache for each verification. By default, `pip-audit` reuses pip's cached PyPI responses, which can omit advisories reported by a fresh CI runner.
+Use a new audit cache for each verification: `pip-audit` reuses pip's cached PyPI responses by default, which can omit advisories reported by a fresh CI runner.
 
 Use targeted patched updates and locked installs. For oversized or sensitive parametrized inputs, supply short semantic pytest IDs so verbose CI logs and duration summaries do not print the entire payload.
 
@@ -73,11 +73,3 @@ Scale validation to the change. Documentation-only edits need reference, consist
 ## Release assembly
 
 Follow [release-artifacts.md](release-artifacts.md). Commit generated source artifacts first, record that full source SHA, assemble the bundle from that exact tree, and make one direct child commit containing only `release/bundle/**`.
-
-## Change rules
-
-- Use TDD for behavior changes.
-- Preserve the Published Query Catalog as the sole structured-query authority.
-- Keep public source free of concrete hosting adapters, credentials, and deployment tooling.
-- Do not restore deleted compatibility routes or facades.
-- Regenerate artifacts from their source; do not hand-edit generated JavaScript.
