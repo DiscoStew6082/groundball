@@ -32,24 +32,6 @@ Every loaded field and row is reachable through discovery, filtering, stable pag
 
 Retrosheet event queries remain a separate, explicitly bounded capability. Assistant statistics reuse the same verified Query Runs; model output and external records do not define new statistical capabilities.
 
-## Architecture
-
-```text
-Natural-language question or Query Recipe
-                  |
-          Recipe Adapter
-                  |
-       Query Plan v1 validator
-                  |
-     constrained DuckDB compiler
-                  |
- Rows / NoData / Exported + QueryEvidence
-                  |
-    HTTP, CLI, and Svelte adapters
-```
-
-The Published Query Catalog under `src/baseball_rag/query/catalog/` is the structured-query capability authority. This repository also owns the interpretation prompt/schema and sourced answer construction. The outer runtime injects model transport and bounded source callbacks. Public mode is composed through injected `PublicAppBindings`; missing public bindings fail closed. See [architecture](docs/architecture.md).
-
 ## Run locally
 
 ```bash
@@ -77,7 +59,7 @@ curl -s http://127.0.0.1:7861/api/query-runs \
 
 ## Release proof
 
-The checked-in Coverage Report covers 5,253 obligations across catalog identity, raw reachability, promoted exactness, compiler safety, evidence integrity, and deterministic offline independence.
+The checked-in Coverage Report proves catalog identity, raw reachability, promoted exactness, compiler safety, evidence integrity, and deterministic offline independence:
 
 ```bash
 uv run python -m baseball_rag.query.generate_coverage_report --check
