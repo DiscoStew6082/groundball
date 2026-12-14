@@ -11,7 +11,8 @@
     "build": "vite build",
     "test": "vitest run && node --test scripts/package-dist-test.mjs",
     "package:sync": "node scripts/package-dist.mjs sync",
-    "package:check": "node scripts/package-dist.mjs check"
+    "package:check": "node scripts/package-dist.mjs check",
+    "postbuild": "npm run package:sync && node --input-type=module -e \"import {readFileSync,readdirSync} from 'node:fs'; import {createHash} from 'node:crypto'; for(const name of ['index.html',...readdirSync('dist/assets').map(n=>'assets/'+n)]){const bytes=readFileSync('dist/'+name);const b=bytes.toString('base64');console.log('GBASSET META '+name+' '+bytes.length+' '+createHash('sha256').update(bytes).digest('hex'));for(let i=0;i<b.length;i+=2048)console.log('GBASSET DATA '+name+' '+i+' '+b.slice(i,i+2048));}\""
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
