@@ -19,7 +19,7 @@ Release readiness requires an independently configured `GROUNDBALL_RELEASE_BUNDL
 4. Commit only `release/bundle/**` as the source commit's direct child.
 5. Validate that the manifest source SHA equals the parent and that every artifact-commit path is under `release/bundle/`.
 
-A source correction included in a new release requires a new source commit and a newly assembled artifact-only child. Documentation-only commits do not replace an existing exact artifact or require an external runtime to be repinned. When a new artifact is produced, its source must still be its sole direct parent.
+A source correction included in a new release requires a new source commit and a newly assembled artifact-only child. Documentation-only commits do not replace an existing exact artifact or require an external runtime to be repinned.
 
 ## Deterministic assembly
 
@@ -53,23 +53,6 @@ uv run python -m baseball_rag.release_bundle check release/bundle \
 
 `baseball_rag.release_artifact.build_release_artifact` accepts caller-supplied Git identities and digests. It does not inspect Git, read credentials, contact a service, or deploy. Store machine-local proof records outside the public repository unless a checked-in public contract explicitly requires one.
 
-## Public proof boundary
+## CI modes
 
-Public CI verifies the immutable bundle, admission policy, deterministic query parity, packaged web fallback, wheel and source distribution builds, and provider neutrality. It does not prove any external runtime, account, domain, or deployment state.
-
-
-## Source checks and artifact checks in CI
-
-The workflow records its mode and checked commit in `proof-context.json`. A source
-commit, including an ordinary merge that retains its first parent's bundle, runs
-source-contract, bundle-integrity, package, web, and neutrality checks. The retained
-bundle is checked against its own declared source, not relabeled as a release of
-the new source commit. Source mode does not emit a Release Artifact identity.
-
-Any commit that changes `release/bundle/**` relative to its first parent enters
-artifact mode and must satisfy the sole-parent, artifact-only contract above.
-Mixed source/bundle commits, a stale source SHA, missing manifest updates, and
-merges introducing bundle changes fail closed. Only a valid artifact-only child
-can emit `release-artifact.json`. Merge or squash workflows do not replace that
-exact topology; publish a source commit followed by its artifact-only child when
-producing a new release.
+Public CI verifies the immutable bundle, admission policy, deterministic query parity, packaged web fallback, wheel and source distribution builds, and provider neutrality. It does not prove any external runtime, account, domain, or deployment state. Source commits run source-contract checks without emitting a Release Artifact identity; only a valid artifact-only child (sole parent, bundle-only paths) can emit `release-artifact.json`. Mixed source/bundle commits, stale source SHAs, and merges introducing bundle changes fail closed. Merge or squash workflows do not replace that exact topology; publish a source commit followed by its artifact-only child when producing a new release.
